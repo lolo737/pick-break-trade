@@ -177,7 +177,7 @@
     var chk = c.needsCheck ? '<span class="badge check" title="' + esc(c.checkWhy || "Confirm this ticker before relying on it") + '">Needs ticker check</span>' : "";
     return '<article class="card"><div class="top"><a class="tk" href="#/stock/' + esc(c.id) + '">' + esc(c.ticker) + "</a>" + badge(c.cat) + chk + pctBadge(c) + "</div>" +
       '<p class="nm">' + esc(c.name) + " · " + esc(c.exchange) + "</p>" + (c.blurb ? '<p class="blurb h2l">' + esc(c.blurb) + "</p>" : "") +
-      priceBlock(c) + miniNews(c) +
+      priceBlock(c) + '<div class="spark" data-spark="' + esc(c.id) + '"></div>' + miniNews(c) +
       '<div class="actions"><button class="btn" data-act="move" data-id="' + esc(c.id) + '">Move to Watching</button><button class="btn danger" data-act="remove" data-id="' + esc(c.id) + '">Remove</button></div></article>';
   }
   function cardWatching(c) {
@@ -240,12 +240,29 @@
     var log = S.log.slice(-8).reverse().map(function (l) { return "<tr><td>" + dstr(l.t) + "</td><td>" + esc(l.side) + " (fantasy)</td><td>" + esc(l.tk) + "</td><td class='num'>" + l.qty + "</td><td class='num'>" + fm(l.p) + "</td></tr>"; }).join("");
     return '<div class="headrow"><div><div class="upper eyebrow">Your game</div><h1>Portfolio</h1><p class="sub">Fantasy money only.</p></div></div>' + fantasyBanner() +
       '<div class="stat"><div class="card"><div class="upper muted">Fantasy cash</div><div class="v">' + fm(S.cash) + '</div></div><div class="card"><div class="upper muted">Fantasy portfolio value</div><div class="v">' + fm(val) + '</div></div><div class="card"><div class="upper muted">Fantasy gain or loss</div><div class="v ' + (val >= D.start_cash ? "up" : "down") + '">' + fm(val - D.start_cash) + "</div></div></div>" +
-      (rows ? '<div class="tablewrap"><table><thead><tr><th>Holding</th><th class="num">Shares</th><th class="num">Avg cost</th><th class="num">Value</th><th class="num">Gain/loss</th></tr></thead><tbody>' + rows + "</tbody></table></div>" : '<div class="empty">No fantasy holdings yet. Open a company on the dashboard and press Buy (fantasy).</div>') +
+      (rows ? '<div class="tablewrap"><table><thead><tr><th>Holding</th><th class="num">Shares</th><th class="num">Avg cost</th><th class="num">Value</th><th class="num">Gain/loss</th></tr></thead><tbody>' + rows + "</tbody></table></div>" : '<div class="empty">No fantasy holdings yet. Pick a company from the list below and press Buy (fantasy).</div>') +
       (log ? '<div class="sechead"><h2>Recent fantasy trades</h2></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Side</th><th>Stock</th><th class="num">Shares</th><th class="num">Price</th></tr></thead><tbody>' + log + "</tbody></table></div>" : "") +
+      pickList() + valueGraph() +
       '<p class="muted" style="font-size:12px;margin-top:16px">Prices are converted to EUR at fixed demo exchange rates, so fantasy values are approximate.</p>' +
       '<div class="actions"><button class="btn danger" data-act="reset">Reset fantasy portfolio</button></div>';
   };
 
+  function pickList() {
+    var sb = CO().filter(function (c) { return c.list === "standby" && onBoard(c); }).sort(function (a, b) { return a.name < b.name ? -1 : 1; });
+    return '<div class="sechead"><h2>Pick from your Standby list</h2><span class="upper">' + sb.length + ' companies</span></div><div class="tablewrap"><table><thead><tr><th>Company</th><th>30 days</th><th class="num">Price</th><th class="num">Shares</th><th></th></tr></thead><tbody>' +
+      sb.map(function (c) { return "<tr><td><a href='#/stock/" + esc(c.id) + "'><b>" + esc(c.ticker) + "</b></a> <span class='muted'>" + esc(c.name) + "</span></td><td style='width:120px'><div class='spark' data-spark='" + esc(c.id) + "'></div></td><td class='num'>" + num(c.price) + " <span class='muted'>" + esc(c.ccy === "GBX" ? "GBX" : c.ccy) + "</span></td><td class='num'><label class='sr' for='q-" + esc(c.id) + "'>Shares</label><input id='q-" + esc(c.id) + "' type='number' min='1' step='1' value='1' style='width:64px'></td><td><button class='btn pri' data-act='qbuy' data-id='" + esc(c.id) + "'>Buy (fantasy)</button></td></tr>"; }).join("") + "</tbody></table></div>";
+  }
+  function snapshot() {
+    var day = new Date().toISOString().slice(0, 10), v = Math.round(portfolioValue() * 100) / 100; S.snap = S.snap || [];
+    var last = S.snap[S.snap.length - 1];
+    if (last && last.d === day) last.v = v; else S.snap.push({ d: day, v: v });
+    S.snap = S.snap.slice(-400); save();
+  }
+  function valueGraph() {
+    var sn = S.snap || [];
+    if (sn.length < 2) return '<div class="sechead"><h2>Fantasy value over time</h2></div><div class="empty">The graph appears once you have two days of history. Come back tomorrow.</div>';
+    return '<div class="sechead"><h2>Fantasy value over time</h2></div><div class="chart">' + drawChart({ id: "pf", name: "your fantasy portfolio" }, "1M", sn.map(function (x) { return { t: new Date(x.d + "T12:00:00Z").getTime(), p: x.v }; }), false) + "</div>";
+  }
   VIEWS.lb = function () {
     var me = { id: S.pid, name: S.name, value: portfolioValue(), me: true };
     var srv = (VIEWS._lb && VIEWS._lb.players) || null, src = srv ? "Self-reported by players. Fantasy money." : "Demo players (no server connected).";
@@ -266,6 +283,25 @@
     var k = c.price / v[n - 1], now = Date.now(), pts = [];
     for (i = 0; i < n; i++) pts.push({ t: now - span + (span * i) / (n - 1), p: v[i] * k });
     return pts;
+  }
+  var histCache = {};
+  function sparkSvg(pts) {
+    var mn = Math.min.apply(null, pts.map(function (p) { return p.p; })), mx = Math.max.apply(null, pts.map(function (p) { return p.p; })), W = 120, H = 32;
+    var d = pts.map(function (p, i) { return (i ? "L" : "M") + (i / (pts.length - 1) * W).toFixed(1) + " " + (H - 2 - (p.p - mn) / (mx - mn || 1) * (H - 4)).toFixed(1); }).join(" ");
+    var up = pts[pts.length - 1].p >= pts[0].p;
+    return '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" role="img" aria-label="30 day trend, ' + (up ? "up" : "down") + '"><path d="' + d + '" fill="none" stroke="' + (up ? "hsl(152 66% 48%)" : "hsl(0 76% 63%)") + '" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>';
+  }
+  function fillSparks() {
+    var els = $$("[data-spark]"), i = 0;
+    function one(el) {
+      var c = byId(el.getAttribute("data-spark")); if (!c) return Promise.resolve();
+      var put = function (pts) { if (pts && pts.length > 1 && el.isConnected) el.innerHTML = sparkSvg(pts); };
+      if (!(live.on && symOf(c))) { put(demoSeries(c, "1M")); return Promise.resolve(); }
+      if (histCache[c.id]) { put(histCache[c.id]); return Promise.resolve(); }
+      return api("history?symbol=" + encodeURIComponent(symOf(c)) + "&range=1mo").then(function (r) { histCache[c.id] = r.points; put(r.points); }).catch(function () {});
+    }
+    function worker() { if (i >= els.length) return Promise.resolve(); return one(els[i++]).then(worker); }
+    return Promise.all([worker(), worker(), worker(), worker()]);
   }
   function drawChart(c, range, pts, demo) {
     var W = 720, H = 280, L = 8, R = 8, T = 16, B = 26;
@@ -376,6 +412,8 @@
     $("#view").innerHTML = VIEWS[current.name](current.arg);
     document.title = (TITLES[current.name] === "Stock" ? ((byId(current.arg) || {}).name || "Stock") : TITLES[current.name]) + " · Pick the Breakthrough";
     $$("nav.main a").forEach(function (a) { var k = a.getAttribute("data-nav"), on = { dash: "", news: "news", alerts: "alerts", portfolio: "portfolio", lb: "leaderboard" }[current.name] === k && ((current.name in { dash: 1, news: 1, alerts: 1, portfolio: 1, lb: 1 })); a.className = on ? "on" : ""; a.setAttribute("aria-current", on ? "page" : "false"); });
+    if (current.name === "portfolio") snapshot();
+    if (current.name === "dash" || current.name === "portfolio") fillSparks();
     if (current.name === "stock" && byId(current.arg) && byId(current.arg).list === "standby") loadChart(byId(current.arg), S.ui.range);
     if (keepScroll) window.scrollTo(0, y);
   }
@@ -450,7 +488,7 @@
     modal("<h3>" + (side === "buy" ? "Buy" : "Sell") + " (fantasy)</h3><p>" + (side === "buy" ? "Buy " : "Sell ") + qty + " × " + esc(c.ticker) + " for about " + eur(cost) + ' fantasy.</p><p class="muted"><b>This uses fantasy money only.</b></p><div class="actions"><button class="btn pri" type="submit">Confirm (fantasy)</button><button class="btn" type="button" data-act="close">Cancel</button></div><p id="merr" class="down"></p>', function () {
       if (side === "buy") { if (cost > S.cash + 1e-9) return ($("#merr").textContent = "Not enough fantasy cash."); S.cash -= cost; var q0 = h ? h.qty : 0, a0 = h ? h.avg : 0; S.hold[id] = { qty: q0 + qty, avg: (q0 * a0 + cost) / (q0 + qty) }; }
       else { if (!h || h.qty < qty) return ($("#merr").textContent = "You do not hold that many shares."); S.cash += cost; h.qty -= qty; if (h.qty === 0) delete S.hold[id]; }
-      S.log.push({ t: Date.now(), side: side === "buy" ? "Buy" : "Sell", tk: c.ticker, qty: qty, p: p }); save(); closeModal(); toast("Done. Fantasy money only."); render(true);
+      S.log.push({ t: Date.now(), side: side === "buy" ? "Buy" : "Sell", tk: c.ticker, qty: qty, p: p }); snapshot(); closeModal(); toast("Done. Fantasy money only."); render(true);
       if (live.on) fetch("/api/leaderboard", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: S.pid, name: S.name, value: portfolioValue() }) }).catch(function () {});
     });
   }
@@ -477,6 +515,7 @@
     else if (a === "remove") { modal("<h3>Remove " + esc(byId(id).name) + "?</h3><p class='muted'>It leaves your board. You can search for it later to add it back.</p><div class='actions'><button class='btn pri' type='submit'>Remove</button><button class='btn' type='button' data-act='close'>Cancel</button></div>", function () { S.removed.push(id); delete S.hold[id]; save(); closeModal(); inval(); render(true); syncSoon(); }); }
     else if (a === "mark") markListed(id);
     else if (a === "buy" || a === "sell") doTrade(a, id, $("#qty").value);
+    else if (a === "qbuy") doTrade("buy", id, $("#q-" + id).value);
     else if (a === "range") { S.ui.range = t.getAttribute("data-r"); save(); $$(".rng .btn").forEach(function (b) { b.classList.toggle("on", b === t); }); loadChart(byId(current.arg), S.ui.range); }
     else if (a === "dot") { var p = chartCtx.pts[+t.getAttribute("data-i")]; $("#around").innerHTML = newsAround(chartCtx.c, p.t); $("#around").scrollIntoView({ block: "nearest", behavior: "smooth" }); }
     else if (a === "pick") addFromSearch(rEl._items[+t.getAttribute("data-i")]);
