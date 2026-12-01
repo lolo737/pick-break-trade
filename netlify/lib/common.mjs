@@ -150,3 +150,30 @@ async function sendMail(company, items) {
   });
   return r.ok;
 }
+
+// ---- free fallbacks (no key) ----
+// Yahoo-style symbol -> Stooq symbol. Returns "" when Stooq has no sensible mapping.
+export function stooqSymbol(sym) {
+  const s = String(sym || "").trim().toLowerCase(); if (!s) return "";
+  const m = s.match(/^(.+)\.([a-z]{1,2})$/);
+  if (!m) return s + ".us";
+  const map = { de: "de", l: "uk", t: "jp", hk: "hk" };
+  return map[m[2]] ? m[1] + "." + map[m[2]] : "";
+}
+// Daily CSV (Date,Open,High,Low,Close,Volume) -> latest price and previous close
+export function parseStooqCsv(csv) {
+  const rows = String(csv || "").trim().split(/\r?\n/).slice(1).map(l => l.split(",")).filter(r => r.length >= 5 && !isNaN(parseFloat(r[4])));
+  if (!rows.length) return null;
+  const last = rows[rows.length - 1], prev = rows.length > 1 ? parseFloat(rows[rows.length - 2][4]) : null, price = parseFloat(last[4]);
+  return { price, prev, change: prev != null ? price - prev : null, pct: prev ? ((price - prev) / prev) * 100 : null, currency: "", name: "", exchange: "", time: Date.parse(last[0] + "T00:00:00Z") / 1000, source: "stooq" };
+}
+export function gdeltUrl(name) {
+  return "https://api.gdeltproject.org/api/v2/doc/doc?mode=artlist&format=json&maxrecords=5&sort=datedesc&timespan=3months&query=" + encodeURIComponent('"' + name + '"');
+}
+export function parseGdelt(jsonText) {
+  let d; try { d = JSON.parse(jsonText); } catch { return []; }
+  return (d.articles || []).filter(a => a.title && a.url).map(a => {
+    const t = String(a.seendate || ""), iso = t.length >= 15 ? `${t.slice(0, 4)}-${t.slice(4, 6)}-${t.slice(6, 8)}T${t.slice(9, 11)}:${t.slice(11, 13)}:${t.slice(13, 15)}Z` : "";
+    return { title: a.title, link: a.url, date: iso, source: a.domain || "GDELT" };
+  });
+}

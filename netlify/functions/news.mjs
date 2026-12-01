@@ -1,4 +1,4 @@
-import { json, cached, fetchText, parseRss, googleNewsUrl, pool } from "../lib/common.mjs";
+import { json, cached, fetchText, parseRss, googleNewsUrl, gdeltUrl, parseGdelt, pool } from "../lib/common.mjs";
 
 // GET /api/news?names=Rolls-Royce|Bloom Energy|Quaise Energy   -> latest headlines per name (Google News RSS)
 export default async (req) => {
@@ -9,6 +9,12 @@ export default async (req) => {
     return parseRss(await fetchText(googleNewsUrl(q))).slice(0, 4);
   }));
   const news = {}; names.forEach((n, i) => { news[n] = Array.isArray(res[i]) ? res[i] : []; });
+  // GDELT backup for names Google found nothing for. GDELT allows about one request per 5 seconds, so only a few, one at a time.
+  const empty = names.filter(n => !news[n].length).slice(0, 3);
+  for (const n of empty) {
+    try { news[n] = await cached("g:" + n, 60 * 60e3, async () => parseGdelt(await fetchText(gdeltUrl(n.replace(/\s*\(.*?\)\s*/g, "").trim()), 8000)).slice(0, 4)); } catch {}
+    await new Promise(r => setTimeout(r, 5200));
+  }
   return json({ news, asOf: new Date().toISOString() }, 200, 900);
 };
 export const config = { path: "/api/news" };

@@ -21,3 +21,10 @@ const cases = [["NVDA","NASDAQ","NVDA"],["RR","London Stock Exchange","RR.L"],["
   ["PLS","ASX","PLS.AX"],["NDA","XTRA","NDA.DE"],["336260","KRX","336260.KS"],["002466","SZSE","002466.SZ"],["IVPAF","OTC","IVPAF"]];
 for (const [t,e,want] of cases) assert.equal(yahooSymbol(t,e), want, `${t} ${e}`);
 console.log("ok: lib tests passed");
+
+import { stooqSymbol, parseStooqCsv, parseGdelt } from "../netlify/lib/common.mjs";
+import assert2 from "node:assert";
+assert2.equal(stooqSymbol("NVDA"), "nvda.us"); assert2.equal(stooqSymbol("RR.L"), "rr.uk"); assert2.equal(stooqSymbol("RHM.DE"), "rhm.de"); assert2.equal(stooqSymbol("LDO.MI"), "");
+const q = parseStooqCsv("Date,Open,High,Low,Close,Volume\n2026-11-28,1,2,1,100,5\n2026-12-01,1,2,1,110,5\n"); assert2.equal(q.price, 110); assert2.equal(Math.round(q.pct), 10);
+assert2.equal(parseGdelt('{"articles":[{"title":"X IPO","url":"https://a.b/c","seendate":"20261201T101500Z","domain":"a.b"}]}')[0].date, "2026-12-01T10:15:00Z");
+console.log("ok: fallback tests passed");

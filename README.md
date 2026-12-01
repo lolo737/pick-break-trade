@@ -17,7 +17,8 @@ Live mode runs on Netlify (static front end plus Netlify Functions and Blobs). W
 
 ## What runs where
 - `/api/quotes`, `/api/history`, `/api/search`: Yahoo Finance unofficial endpoints. Fine for a hobby project, but unofficial, delayed and can break.
-- `/api/news`: Google News RSS.
+- Stooq is the no-key backup for prices when Yahoo has nothing (US, UK, Germany, Japan, Hong Kong symbols only).
+- `/api/news`: Google News RSS, with GDELT as backup for companies Google finds nothing for (a few per request, GDELT is rate limited).
 - `ipo-check-daily`: scheduled 07:00 UTC, checks Watching companies with IPO alerts on, emails "IPO news: <company>". Alerts are headline matches, always unconfirmed.
 - `/api/leaderboard`: self-reported, so players can cheat.
 - `/api/visit`: only after the visitor presses Accept. Country plus hashed IP, deleted after 90 days.
