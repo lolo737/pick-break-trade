@@ -118,7 +118,7 @@
         if (q && q.price != null) {
           c.price = q.price; c.change = q.change == null ? 0 : q.change; c.pct = q.pct == null ? 0 : q.pct; c.live = true;
           if (q.currency) c.ccy = q.currency === "GBp" ? "GBX" : q.currency;
-          if (q.name && !nameLike(c.name, q.name)) { c.needsCheck = true; c.checkWhy = "Live feed says this symbol is “" + q.name + "”"; }
+          if (q.name) { if (!nameLike(c.name, q.name)) { c.needsCheck = true; c.checkWhy = "Live feed says this symbol is \u201c" + q.name + "\u201d"; } else if (c.needsCheck && !(S.over[c.id] || {}).needsCheck) { c.needsCheck = false; c.checkWhy = ""; } }
         } else if (c.price == null) { var d = demoQuote(c); c.price = d.price; c.change = d.change; c.pct = d.pct; }
       }
       return c;
