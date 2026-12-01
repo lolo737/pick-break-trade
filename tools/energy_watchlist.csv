@@ -1,0 +1,66 @@
+﻿Company,Exchange,Ticker,Ticker_verified,Country,Category,Sector,Status,Pickable
+Bloom Energy,NYSE,BE,yes,USA,Energy tech,Fuel cells,Confirmed listed,yes
+2G Energy AG,Xetra,2GB,yes,Germany,Energy tech,Biogas & heat,Confirmed listed,yes
+SFC Energy AG,Xetra,F3C,yes,Germany,Energy tech,Fuel cells,Confirmed listed,yes
+Climeon,Nasdaq First North Stockholm,CLIME B,yes,Sweden,Energy tech,Geothermal & heat,Confirmed listed,yes
+Capstone Energy+ (formerly Capstone Green Energy),Nasdaq,CEPL,yes,USA,Energy tech,Biogas & heat,Confirmed listed,yes
+Dürr (Cyplan ORC),Xetra,DUE,check,Germany,Energy tech,Biogas & heat,Ruled out,no
+Ceres Power,LSE,CWR,yes,UK,Energy tech,Fuel cells,Confirmed listed,yes
+Plug Power,Nasdaq,PLUG,yes,USA,Energy tech,Fuel cells,Confirmed listed,yes
+FuelCell Energy,Nasdaq,FCEL,yes,USA,Energy tech,Fuel cells,Confirmed listed,yes
+Ballard Power Systems,Nasdaq,BLDP,yes,Canada,Energy tech,Fuel cells,Confirmed listed,yes
+Doosan Fuel Cell,KRX,336260,yes,South Korea,Energy tech,Fuel cells,Confirmed listed,yes
+Bosch (Robert Bosch GmbH),,,,Germany,Energy tech,Fuel cells,News only (private),no
+Oklo,NYSE,OKLO,yes,USA,Energy tech,Nuclear,Confirmed listed,yes
+BWX Technologies,NYSE,BWXT,yes,USA,Energy tech,Nuclear,Confirmed listed,yes
+NuScale Power,NYSE,SMR,yes,USA,Energy tech,Nuclear,Confirmed listed,yes
+Nano Nuclear Energy,Nasdaq,NNE,yes,USA,Energy tech,Nuclear,Confirmed listed,yes
+X-Energy,,XE,check,USA,Energy tech,Nuclear,Check listing,no
+Centrus Energy,,LEU,check,USA,Energy tech,Nuclear,Check listing,no
+Radiant Industries,,,,USA,Energy tech,Nuclear,News only (private),no
+Fervo Energy,Nasdaq,FRVO,yes,USA,Energy tech,Geothermal,Confirmed listed,yes
+Eco Wave Power,Nasdaq,WAVE,yes,Sweden / Israel,Energy tech,Ocean,Confirmed listed,yes
+Hanwha Solutions (Qcells),KRX,009830,yes,South Korea,Energy tech,Solar,Confirmed listed,yes
+First Solar,Nasdaq,FSLR,check,USA,Energy tech,Solar,Confirmed listed,yes
+Oxford PV,,,,UK,Energy tech,Solar,News only (private),no
+Swift Solar,,,,USA,Energy tech,Solar,News only (private),no
+SINAP TMSR-LF1 (Chinese Academy of Sciences),,,,China,Energy tech,Nuclear (thorium),News only (private),no
+Copenhagen Atomics,,,,Denmark,Energy tech,Nuclear (thorium),News only (private),no
+Terrestrial Energy,Nasdaq,IMSR,yes,USA / Canada,Energy tech,Nuclear,Confirmed listed,yes
+Clean Core Thorium Energy,,,,USA,Energy tech,Nuclear (thorium),News only (private),no
+CATL,SZSE,300750,yes,China,Energy tech,Batteries,Confirmed listed,yes
+BYD,HKEX,1211,check,China,Energy tech,Batteries,Confirmed listed,yes
+LG Energy Solution,KRX,373220,check,South Korea,Energy tech,Batteries,Confirmed listed,yes
+Panasonic Holdings,TSE,6752,check,Japan,Energy tech,Batteries,Confirmed listed,yes
+Samsung SDI,KRX,006400,check,South Korea,Energy tech,Batteries,Confirmed listed,yes
+Albemarle,NYSE,ALB,yes,USA,Materials & supply chain,Lithium,Confirmed listed,yes
+SQM,NYSE,SQM,yes,Chile,Materials & supply chain,Lithium,Confirmed listed,yes
+Rio Tinto,NYSE,RIO,yes,UK / Australia,Materials & supply chain,Lithium,Confirmed listed,yes
+PLS Group (formerly Pilbara Minerals),ASX,PLS,check,Australia,Materials & supply chain,Lithium,Confirmed listed,yes
+Lithium Americas,NYSE,LAC,yes,USA / Canada,Materials & supply chain,Lithium,Confirmed listed,yes
+Standard Lithium,NYSE American,SLI,check,USA / Canada,Materials & supply chain,Lithium,Confirmed listed,yes
+Ganfeng Lithium,HKEX,1772,yes,China,Materials & supply chain,Lithium,Confirmed listed,yes
+Tianqi Lithium,SZSE,002466,yes,China,Materials & supply chain,Lithium,Confirmed listed,yes
+Sigma Lithium,Nasdaq,SGML,check,Brazil / Canada,Materials & supply chain,Lithium,Confirmed listed,yes
+Ronbay Technology,SSE STAR,688005,check,China,Materials & supply chain,Sodium-ion,Check listing,no
+Freeport-McMoRan,NYSE,FCX,yes,USA,Materials & supply chain,Copper,Confirmed listed,yes
+Southern Copper,NYSE,SCCO,yes,USA / Peru / Mexico,Materials & supply chain,Copper,Confirmed listed,yes
+BHP,NYSE,BHP,yes,Australia,Materials & supply chain,Copper,Confirmed listed,yes
+Antofagasta,LSE,ANTO,check,Chile / UK,Materials & supply chain,Copper,Confirmed listed,yes
+Glencore,LSE,GLEN,check,Switzerland / UK,Materials & supply chain,Copper,Confirmed listed,yes
+Teck Resources,NYSE,TECK,yes,Canada,Materials & supply chain,Copper,Confirmed listed,yes
+Ivanhoe Mines,US OTC,IVPAF,yes,Canada / DR Congo,Materials & supply chain,Copper,Confirmed listed,yes
+Codelco,,,,Chile,Materials & supply chain,Copper,News only (private),no
+Jiangxi Copper,SEHK,358,yes,China,Materials & supply chain,Copper,Confirmed listed,yes
+China Nonferrous Mining,SEHK,1258,yes,China,Materials & supply chain,Copper,Confirmed listed,yes
+Aurubis,XTRA,NDA,yes,Germany,Materials & supply chain,Copper,Confirmed listed,yes
+Boliden,Nasdaq Stockholm,BOL,check,Sweden,Materials & supply chain,Copper,Confirmed listed,yes
+Prysmian,Borsa Italiana,PRY,check,Italy,Materials & supply chain,Copper,Confirmed listed,yes
+Nexans,Euronext Paris,NEX,check,France,Materials & supply chain,Copper,Confirmed listed,yes
+Wieland-Werke,,,,Germany,Materials & supply chain,Copper,Check listing,no
+Southwire,,,,USA,Materials & supply chain,Copper,News only (private),no
+Mueller Industries,NYSE,MLI,check,USA,Materials & supply chain,Copper,Confirmed listed,yes
+Peak Energy,,,,USA,Energy tech,Sodium-ion,News only (private),no
+HiNa Battery,,,,China,Energy tech,Sodium-ion,News only (private),no
+CBAK Energy,Nasdaq,CBAT,check,China,Energy tech,Sodium-ion,Confirmed listed,yes
+Natron Energy,,,,USA,Energy tech,Sodium-ion,Ruled out,no

@@ -1,0 +1,15 @@
+{
+  "name": "pick-break-trade",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pick the Breakthrough: fantasy stock game. Static front end plus Netlify functions.",
+  "type": "module",
+  "scripts": {
+    "data": "python3 tools/build_data.py",
+    "test": "node tools/test_lib.mjs",
+    "dev": "netlify dev"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

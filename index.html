@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pick the Breakthrough</title>
+<meta name="description" content="A fantasy stock game for space, defence, energy and aerospace breakthroughs. Fantasy money only. Not financial advice.">
+<meta name="theme-color" content="#0b0d11">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://lolo737.github.io/pick-break-trade/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pick the Breakthrough">
+<meta property="og:description" content="Fantasy stock picking for space, defence, energy and aerospace. Fantasy money only. Not financial advice.">
+<meta property="og:image" content="https://lolo737.github.io/pick-break-trade/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="sr" href="#/" id="skip">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="#/" aria-label="Pick the Breakthrough, home"><i>PTB</i><span>Pick the Breakthrough</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="#/" data-nav="">Dashboard</a>
+      <a href="#/news" data-nav="news">News</a>
+      <a href="#/alerts" data-nav="alerts">Alerts</a>
+      <a href="#/portfolio" data-nav="portfolio">Portfolio</a>
+      <a href="#/leaderboard" data-nav="leaderboard">Leaderboard</a>
+    </nav>
+    <span class="grow"></span>
+    <span class="badge demo">Demo data</span>
+  </div>
+  <div class="searchrow"><div class="wrap">
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label class="sr" for="q">Search a company to add</label>
+      <input id="q" type="search" placeholder="Search a company to add..." autocomplete="off">
+      <div class="results" id="results" hidden></div>
+    </div>
+  </div></div>
+</header>
+
+<main id="main" tabindex="-1"><div class="wrap" id="view"></div></main>
+
+<footer class="site"><div class="wrap">
+  <div class="links">
+    <a href="#/about">About this site</a><a href="#/how">How it works</a><a href="#/contact">Contact</a>
+    <a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><a href="#/cookies">Cookies</a>
+  </div>
+  <div><strong>Fantasy money only.</strong> Paper-money game. Not financial advice. No real money is traded. All prices are demo data.</div>
+  <div style="margin-top:8px"><span id="copy"></span><span class="ver" id="ver"></span></div>
+</div></footer>
+
+<div id="modal-root"></div>
+<div id="consent-root"></div>
+
+<script src="js/config.js"></script>
+<script src="data/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
